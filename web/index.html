@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voronoi Surface Viewer</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Viewer Canvas Container -->
+    <div id="viewer-container"></div>
+
+    <!-- UI Sidebar -->
+    <div id="sidebar">
+        <h1>Voronoi Surface Viewer</h1>
+
+        <div class="control-group">
+            <label for="dataset">Select Model</label>
+            <select id="dataset">
+                <option value="">Loading...</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label>Visualization</label>
+            <button id="btn-wireframe">Toggle Wireframe</button>
+            <button id="btn-autorotate" class="active">Auto Range</button>
+        </div>
+
+        <div id="metadata">
+            <div class="meta-row">
+                <span>Vertices:</span>
+                <span id="meta-verts">-</span>
+            </div>
+            <div class="meta-row">
+                <span>Triangles:</span>
+                <span id="meta-tris">-</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <span>Loading 3D Model...</span>
+    </div>
+
+    <!-- Error Handler -->
+    <div id="error-log"></div>
+
+    <!-- Inline Error Catching -->
+    <script>
+        window.addEventListener('error', function (event) {
+            const el = document.getElementById('error-log');
+            if (el) {
+                el.style.display = 'block';
+                el.textContent += `[System Error]: ${event.message}\n`;
+            }
+        });
+    </script>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
