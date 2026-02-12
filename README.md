@@ -2,7 +2,7 @@
 
 A high-performance pipeline for reconstructing and visualizing 3D surfaces from point cloud data.
 
-![Screenshot](screenshot.png) *Add a screenshot here*
+
 
 ## Overview
 
